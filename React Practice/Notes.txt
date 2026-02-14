@@ -1,0 +1,638 @@
+1. Introduction to React
+What is React?
+React is a JavaScript library used to build User Interfaces (UI), especially for single page applications (SPA).
+
+Why Facebook built React?
+Facebook had a big problem:
+-> UI was updating too much
+-> Code was getting complex
+-> Website became slow and hard to manage
+So they created React to:
+-> make UI updates fast
+-> handle dynamic components easily
+-> make code reusable and scalable
+
+Library vs Framework
+Library:
+-> Used for specific purpose
+-> You control the flow
+Example: React
+
+Framework:
+Full structure + rules
+Framework controls the flow
+Example: Angular, Django
+"React is a library because it mainly focuses on UI."
+
+Virtual DOM vs Real DOM
+Real DOM:
+-> Directly updates HTML elements
+-> Updating is slow because full page re-renders
+
+Virtual DOM:
+-> React creates a copy of real DOM in memory
+-> Updates happen in Virtual DOM first
+-> Then React compares old vs new DOM (diffing)
+-> Only updates required parts
+-> Result: Faster UI updates
+
+SPA vs MPA
+SPA (Single Page Application)
+-> One HTML page loads once
+-> React updates content without reloading
+-> Fast experience
+Example: Facebook, Instagram
+
+MPA (Multi Page Application)
+-> Multiple HTML pages
+-> Reload happens every time you move to another page
+-> Slower compared to SPA
+Example: Old websites
+
+Why React dominates frontend?
+-> Component-based structure
+-> Fast rendering using Virtual DOM
+-> Huge community support
+-> Reusable code
+-> Works with mobile apps (React Native)
+-> Supported by Meta (Facebook)
+
+React using CDN (Hello World)
+React can be used directly in HTML using CDN links.
+Example:
+<div id="root"></div>
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script>
+  const root = ReactDOM.createRoot(document.getElementById("root"));
+  root.render(React.createElement("h1", null, "Hello React!"));
+</script>
+
+2.Prerequisites & Setup
+ES6+ JavaScript Essentials
+Important concepts used in React:
+Arrow Function
+const add = (a, b) => a + b;
+
+Destructuring
+const user = {name: "Ali", age: 20};
+const {name, age} = user;
+
+Spread / Rest
+const arr = [1,2,3];
+const newArr = [...arr, 4];
+
+function sum(...nums) {
+  return nums.reduce((a,b) => a+b);
+}
+
+Async / Await
+async function getData() {
+  const res = await fetch("url");
+  const data = await res.json();
+}
+
+Node.js & npm/yarn basics
+-> Node.js helps run JS outside browser
+-> npm is package manager (installs libraries)
+Commands:
+node -v
+npm -v
+npm install
+npm run dev
+
+Vite vs CRA vs Webpack
+1. CRA (Create React App)
+Slow startup
+Heavy configuration
+Not modern preferred now
+2. Webpack
+Powerful bundler
+Complex configuration
+3. Vite (Best Choice)
+Super fast development server
+Instant refresh
+Modern and lightweight
+
+GitHub Setup & Push React Repo
+Steps:
+Create repository on GitHub
+In project folder run:
+git init
+git add .
+git commit -m "first commit"
+git branch -M main
+git remote add origin <repo link>
+git push -u origin main
+
+Mini Demo: HTML to React Component
+
+HTML:
+<h1>Hello</h1>
+
+
+React Component:
+function App() {
+  return <h1>Hello</h1>;
+}
+export default App;
+
+3.Folder Structure & Project Organization
+Cleaning Boilerplate
+Remove unused files like:
+App.css (if not needed)
+logo.svg
+extra components
+Understanding src folder
+Main files:
+main.jsx → entry point
+App.jsx → main component
+components/ → reusable UI
+
+Folder Structures
+Feature-Based Structure (Recommended)
+src/
+  features/
+    auth/
+    dashboard/
+    products/
+  components/
+  pages/
+  utils/
+
+Atomic Design Structure
+components/
+  atoms/
+  molecules/
+  organisms/
+
+Importance of scaling-ready structure
+Good structure helps in:
+. teamwork
+. less bugs
+. easy debugging
+. easy expansion
+
+4.React Fundamentals
+-> Functional Components
+-> React now mostly uses functional components.
+Example:
+function Welcome() {
+  return <h1>Welcome</h1>;
+}
+
+JSX & Babel
+JSX:
+HTML-like syntax inside JS.
+Example:
+const element = <h1>Hello</h1>;
+
+Babel:
+Converts JSX into JavaScript that browser understands.
+
+Props & Children
+Props = data passed from parent to child.
+Example:
+function Card(props) {
+  return <h2>{props.title}</h2>;
+}
+
+
+Usage:
+<Card title="React" />
+
+
+Children:
+function Box({children}) {
+  return <div>{children}</div>;
+}
+
+Lists and Keys
+Rendering list:
+const nums = [1,2,3];
+nums.map((n) => <p key={n}>{n}</p>);
+
+Why key is important?
+helps React identify which item changed
+improves performance
+
+Conditional Rendering
+{isLogin ? <Dashboard /> : <Login />}
+
+Render vs Re-render
+Render: Component shows on screen first time.
+
+Re-render: Component updates when:
+state changes
+props changes
+parent re-renders
+
+
+5. State Management Basics
+useState deep dive
+State means dynamic data.
+Example:
+const [count, setCount] = useState(0);
+Updating state correctly (Immutability)
+Wrong:
+user.age = 20;
+Correct:
+setUser({...user, age: 20});
+
+
+For arrays:
+setItems([...items, newItem]);
+Batch Updates
+React combines multiple updates for performance.
+Example:
+setCount(count + 1);
+setCount(count + 1);
+
+
+This may not update twice.
+Correct:
+setCount(prev => prev + 1);
+setCount(prev => prev + 1);
+
+6.Forms, Inputs & Two-Way Binding
+Controlled vs Uncontrolled Inputs
+Controlled: React controls input value.
+<input value={name} onChange={(e)=>setName(e.target.value)} />
+
+Uncontrolled:
+DOM controls value, React uses ref.
+const inputRef = useRef();
+<input ref={inputRef} />
+
+Two-way Binding
+When input updates state and state updates input.
+Multi-step forms
+Form divided into steps:
+
+Step 1: Personal info
+
+Step 2: Address
+
+Step 3: Confirm
+
+7. Side Effects with useEffect
+Why side effects exist?
+Side effect = any task outside rendering, like:
+API calls
+timers
+localStorage
+event listeners
+useEffect without deps
+Runs on every render:
+
+useEffect(() => {
+  console.log("Render");
+});
+
+Dependency Array
+Runs only when dependencies change:
+useEffect(() => {
+  console.log("Changed");
+}, [count]);
+
+
+Runs only once (on mount):
+useEffect(() => {
+  console.log("Mounted");
+}, []);
+
+Cleanup function
+Used for removing:
+timers
+subscriptions
+listeners
+Example:
+useEffect(() => {
+  const timer = setInterval(() => console.log("Hi"), 1000);
+
+  return () => clearInterval(timer);
+}, []);
+
+Async inside useEffect
+Correct method:
+useEffect(() => {
+  async function fetchData() {
+    const res = await fetch(url);
+    const data = await res.json();
+  }
+  fetchData();
+}, []);
+
+Mini Project: Gallery App
+
+8.API Integration & Async Flows
+Fetch & Axios
+Fetch:
+fetch(url).then(res => res.json());
+Axios:
+axios.get(url).then(res => res.data);
+Axios is better because:
+easier syntax
+handles JSON automatically
+better error handling
+Loading, Error, Empty states
+Always handle:
+loading (spinner)
+error (message)
+empty (no results)
+Debouncing & Throttling
+Debounce:
+Runs function after user stops typing.
+Used in search bars.
+
+Throttle:
+Runs function after fixed time intervals.
+Used in scroll events.
+Pagination & Infinite Scroll
+
+Pagination: page numbers
+Infinite scroll: load more when scrolling down
+
+CSR vs SSR vs ISR
+CSR (Client Side Rendering)
+React loads first then renders in browser.
+SSR (Server Side Rendering)
+HTML generated on server (Next.js).
+ISR (Incremental Static Regeneration)
+Static pages update after interval (Next.js).
+
+Inline vs CSS Modules
+Inline:
+<h1 style={{color: "red"}}>Hi</h1>
+
+
+CSS Module:
+.title { color: red; }
+import styles from "./App.module.css";
+<h1 className={styles.title}>Hi</h1>
+Tailwind CSS
+Utility based styling:
+
+<button className="bg-blue-500 text-white px-4 py-2 rounded">
+  Click
+</button>
+classnames helps conditionally:
+className={isDark ? "bg-black" : "bg-white"}
+Styled Components (CSS in JS)
+const Button = styled.button`
+  background: blue;
+  color: white;
+`;
+Responsive UI basics
+
+Using Tailwind:
+<div className="text-sm md:text-lg lg:text-xl"></div>
+Animation (Framer Motion)
+
+Example:
+<motion.div initial={{opacity:0}} animate={{opacity:1}} />
+Mini Project: Theme Switcher
+Light mode
+Dark mode
+Save theme in localStorage
+
+10.Routing with React Router (v6+)
+Setup
+npm install react-router-dom
+Routes & Nested Routes
+Example:
+<Route path="/" element={<Home />} />
+<Route path="/about" element={<About />} />
+
+
+Nested route:
+<Route path="/dashboard" element={<Dashboard />}>
+  <Route path="profile" element={<Profile />} />
+</Route>
+
+Dynamic Routes
+<Route path="/user/:id" element={<User />} />
+
+Protected Routes
+Used when login required.
+404 handling
+<Route path="*" element={<NotFound />} />
+Lazy Loading + Suspense
+Improves performance:
+const About = lazy(() => import("./About"));
+Mini Project: Blog Website
+
+Home
+Blog list
+Blog details
+About
+404
+
+11.Context API – Global State Without Redux
+Prop drilling problem
+Passing props from parent → child → grandchild.
+Solution: Context API.
+Creating Context
+const AuthContext = createContext();
+
+
+Provider:
+<AuthContext.Provider value={{user}}>
+  {children}
+</AuthContext.Provider>
+When NOT to use Context
+
+Avoid for:
+large frequent updates
+complex state logic
+Mini Project: Auth Context
+login/logout
+protected routes
+
+12.Advanced State Management
+useReducer
+Used for complex logic.
+
+Example:
+const [state, dispatch] = useReducer(reducer, initialState);
+Custom Hooks
+Reusable logic function.
+
+Example:
+function useFetch(url) { ... }
+Props vs Context vs Redux
+Props: small apps
+Context: medium global state
+Redux: large apps, complex data
+Zustand / Jotai
+Modern lightweight state libraries.
+Mini Project: Shopping Cart
+Add product
+Remove product
+Increase quantity
+
+13.Redux Toolkit
+Why Redux Toolkit?
+Redux Toolkit makes Redux easier:
+less boilerplate
+faster setup
+built-in best practices
+Store, Reducers, Slices
+
+Slice:
+const cartSlice = createSlice({
+  name: "cart",
+  initialState: [],
+  reducers: {
+    addItem: (state, action) => { state.push(action.payload); }
+  }
+});
+Async Thunks
+Used for API calls.
+Mini Project: Notes App with Redux
+add note
+delete note
+edit note
+save in store
+
+14.Advanced API Handling
+React Query / SWR
+Used for:
+caching
+automatic refetch
+background updates
+Caching & Refetching
+React Query saves data in cache so app becomes fast.
+Infinite Queries
+Used for infinite scrolling.
+Error retries
+React Query retries automatically if request fails.
+Mini Project: Movie Listing App
+fetch movies from TMDB
+show details
+search movies
+
+15.Performance & Optimization
+React.memo
+Stops unnecessary re-render of component.
+useMemo
+Caches expensive calculations.
+useCallback
+Caches function so it doesn't recreate every render.
+Avoid unnecessary re-renders
+use memoization
+avoid inline functions
+keep state minimal
+Lazy Loading components
+Loads component only when needed.
+Image optimization
+use compressed images
+lazy load images
+Profiling React apps
+React DevTools can show performance issues.
+Mini Project: Large List Filter
+1000+ items list
+filter + search
+optimize performance
+
+16. Authentication & Authorization
+JWT vs Session Auth
+JWT:
+token stored in client
+fast
+common in APIs
+
+Session:
+stored on server
+safer but heavier
+
+LocalStorage vs HttpOnly Cookies
+LocalStorage:
+easy
+but vulnerable to XSS attacks
+HttpOnly Cookies:
+safer
+not accessible by JS
+Firebase Auth
+Firebase provides:
+login/signup
+Google auth
+email/password auth
+Role-based guards
+
+Example roles:
+admin
+user
+Mini Project: Firebase Auth Flow
+signup/login
+logout
+protected dashboard
+
+17.Testing & Debugging
+React DevTools
+Used for:
+checking props/state
+component tree debugging
+Debugging methods
+console.log()
+breakpoints in browser
+network tab for API issues
+Vitest/Jest setup
+Used for unit testing.
+React Testing Library
+Used for testing UI behavior.
+Snapshot Testing
+Checks UI changes automatically.
+Mocking API calls
+Fake API responses for testing.
+Mini Project: Testing Todo App
+test add task
+test delete task
+test API fetch
+
+18.Deployment & CI/CD
+Build React app
+npm run build
+Hosting platforms
+Netlify
+Vercel
+
+GitHub Pages
+Environment variables
+Store secret keys in .env
+Example:
+VITE_API_KEY=12345
+
+CI/CD with GitHub Actions
+Automates:
+build
+test
+deploy
+
+20.Beyond React (Bonus Section)
+React + TypeScript
+TypeScript helps by:
+catching errors early
+making code clean
+improving scalability
+
+Next.js Intro
+Next.js provides:
+SSR (Server Side Rendering)
+ISR (Incremental Static Regeneration)
+better SEO
+Component Libraries
+Popular libraries:
+MUI (Material UI)
+ShadCN UI
+Ant Design
+Monorepos
+Used when multiple apps in one repo.
+Tools:
+NX
+Turborepo
+CI/CD for teams
+automatic deployment
+automated testing
+better teamwork
+
